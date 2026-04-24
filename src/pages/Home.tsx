@@ -174,23 +174,23 @@ export default function Home() {
         <p className="text-xs uppercase tracking-[0.2em] text-slate-500 mb-8 font-semibold">Affiliated Hubs & Organizations</p>
         <div className="flex flex-wrap justify-center items-center gap-10 md:gap-16 max-w-5xl mx-auto">
           {/* Using text/styled components acting as logos where precise SVGs were not provided */}
-          <div className="flex items-center gap-4 grayscale opacity-80 hover:grayscale-0 hover:opacity-100 transition-all bg-white/90 p-2 rounded-lg">
+          <a href="https://www.ieee.org" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 grayscale opacity-80 hover:grayscale-0 hover:opacity-100 transition-all">
             <img src={logos.ieee} alt="IEEE" className="h-8 md:h-12 object-contain" />
-          </div>
-          <div className="flex flex-col items-center justify-center grayscale opacity-80 hover:grayscale-0 hover:opacity-100 transition-all bg-white/90 p-2 rounded-lg" title="IEEE Kolkata Section">
+          </a>
+          <a href="https://ewh.ieee.org/r10/calcutta/" target="_blank" rel="noopener noreferrer" className="flex flex-col items-center justify-center grayscale opacity-80 hover:grayscale-0 hover:opacity-100 transition-all" title="IEEE Kolkata Section">
             <img src={logos.ieee} alt="IEEE" className="h-6 md:h-9 object-contain" />
-            <div className="w-full bg-[#00629B] h-[2px] my-1" />
-            <span className="text-[#00629B] font-bold text-[8px] md:text-[10px] tracking-widest font-sans leading-none uppercase">Kolkata Section</span>
-          </div>
-          <div className="flex items-center gap-3 grayscale opacity-80 hover:grayscale-0 hover:opacity-100 transition-all bg-white/90 p-2 rounded-lg">
+            <div className="w-full bg-white h-[2px] my-1" />
+            <span className="text-white font-bold text-[8px] md:text-[10px] tracking-widest font-sans leading-none uppercase">Kolkata Section</span>
+          </a>
+          <a href="https://iem.edu.in/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 grayscale opacity-80 hover:grayscale-0 hover:opacity-100 transition-all">
             <img src={logos.iem} alt="IEM" className="h-10 md:h-14 object-contain" />
-          </div>
-          <div className="flex items-center gap-3 grayscale opacity-80 hover:grayscale-0 hover:opacity-100 transition-all bg-white/90 p-2 rounded-lg">
+          </a>
+          <a href="https://uem.edu.in/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 grayscale opacity-80 hover:grayscale-0 hover:opacity-100 transition-all">
             <img src={logos.uem} alt="UEM" className="h-10 md:h-14 object-contain" />
-          </div>
-          <div className="flex items-center gap-3 grayscale opacity-80 hover:grayscale-0 hover:opacity-100 transition-all bg-white/90 p-2 rounded-lg">
+          </a>
+          <a href="https://www.grss-ieee.org" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 grayscale opacity-80 hover:grayscale-0 hover:opacity-100 transition-all">
             <img src={logos.grss} alt="GRSS" className="h-12 md:h-16 object-contain" />
-          </div>
+          </a>
         </div>
       </section>
     </div>

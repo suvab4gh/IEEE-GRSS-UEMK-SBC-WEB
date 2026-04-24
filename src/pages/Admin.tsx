@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { supabase } from '../lib/supabase';
 import { LogOut, Trash2, Plus, Database } from 'lucide-react';
 
-type Tab = 'timeline' | 'gallery' | 'team' | 'messages' | 'setup';
+type Tab = 'timeline' | 'events' | 'gallery' | 'team' | 'messages' | 'setup';
 
 export default function Admin() {
   const [session, setSession] = useState<any>(null);
@@ -73,6 +73,7 @@ export default function Admin() {
     setFetching(true);
     let table = '';
     if (activeTab === 'timeline') table = 'timeline_events';
+    if (activeTab === 'events') table = 'app_events';
     if (activeTab === 'gallery') table = 'gallery_events';
     if (activeTab === 'team') table = 'team_members';
     if (activeTab === 'messages') table = 'contact_messages';
@@ -94,7 +95,7 @@ export default function Admin() {
   };
 
   useEffect(() => {
-    if (session && ['timeline', 'gallery', 'team', 'messages'].includes(activeTab)) {
+    if (session && ['timeline', 'events', 'gallery', 'team', 'messages'].includes(activeTab)) {
       fetchData();
       setFormData({});
     }
@@ -104,6 +105,7 @@ export default function Admin() {
     if (!supabase) return;
     let table = '';
     if (activeTab === 'timeline') table = 'timeline_events';
+    if (activeTab === 'events') table = 'app_events';
     if (activeTab === 'gallery') table = 'gallery_events';
     if (activeTab === 'team') table = 'team_members';
     if (activeTab === 'messages') table = 'contact_messages';
@@ -123,6 +125,7 @@ export default function Admin() {
     setLoading(true);
     let table = '';
     if (activeTab === 'timeline') table = 'timeline_events';
+    if (activeTab === 'events') table = 'app_events';
     if (activeTab === 'gallery') table = 'gallery_events';
     if (activeTab === 'team') table = 'team_members';
     if (activeTab === 'messages') return;
@@ -145,6 +148,12 @@ export default function Admin() {
       { title: "HackEarth - Climate Hackathon", date: "November 2023", desc: "Students built innovative software utilizing real-time satellite APIs.", icon: "Award", align: "right" }
     ];
 
+    const defaultAppEvents = [
+      { title: "Annual IEEE GRSS Conference 2025", date: "August 15, 2025", status: "upcoming", desc: "Join us for our biggest event of the year, bringing together industry experts and student chapters.", image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?q=80&w=2070&auto=format&fit=crop" },
+      { title: "Satellite Data Processing Workshop", date: "May 10, 2025", status: "upcoming", desc: "A hands-on workshop covering data analysis techniques using the latest satellite imagery tools.", image: "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?q=80&w=2072&auto=format&fit=crop" },
+      { title: "UEMGREEN Symposium 2024", date: "March 2024", status: "past", desc: "Our flagship event focusing on green tech. Over 500 attendees from across the region.", image: "https://images.unsplash.com/photo-1524661135-423995f22d0b?q=80&w=2074&auto=format&fit=crop" }
+    ];
+
     const defaultGalleryEvents = [
       { title: "UEMGREEN Symposium 2024", date: "Mars 15, 2024", desc: "Annual symposium on green technology and remote sensing applications.", image: "https://images.unsplash.com/photo-1541888048-97171ea7ceab?q=80&w=2070&auto=format&fit=crop" },
       { title: "GIS Mapping Workshop", date: "Feb 20, 2024", desc: "Hands-on workshop covering fundamental concepts of Geographic Information Systems (GIS) mapping.", image: "https://images.unsplash.com/photo-1524661135-423995f22d0b?q=80&w=2074&auto=format&fit=crop" },
@@ -163,6 +172,8 @@ export default function Admin() {
     try {
       const { error: error1 } = await supabase.from('timeline_events').insert(defaultTimelineEvents);
       if (error1) throw error1;
+      const { error: error_events } = await supabase.from('app_events').insert(defaultAppEvents);
+      if (error_events) throw error_events;
       const { error: error2 } = await supabase.from('gallery_events').insert(defaultGalleryEvents);
       if (error2) throw error2;
       const { error: error3 } = await supabase.from('team_members').insert(defaultTeamMembers);
@@ -319,8 +330,19 @@ create table public.contact_messages (
   created_at timestamp with time zone default timezone('utc'::text, now()) not null
 );
 
+create table public.app_events (
+  id uuid default gen_random_uuid() primary key,
+  title text not null,
+  date text not null,
+  status text not null default 'upcoming',
+  image text not null,
+  "desc" text not null,
+  created_at timestamp with time zone default timezone('utc'::text, now()) not null
+);
+
 -- Enable RLS
 alter table public.timeline_events enable row level security;
+alter table public.app_events enable row level security;
 alter table public.gallery_events enable row level security;
 alter table public.team_members enable row level security;
 alter table public.contact_messages enable row level security;
@@ -328,6 +350,9 @@ alter table public.contact_messages enable row level security;
 -- Create policies (Allow everyone to read, but only authenticated users to insert/update/delete)
 create policy "Allow public read-only access" on public.timeline_events for select using (true);
 create policy "Allow auth users all access" on public.timeline_events for all using (auth.role() = 'authenticated');
+
+create policy "Allow public read-only access" on public.app_events for select using (true);
+create policy "Allow auth users all access" on public.app_events for all using (auth.role() = 'authenticated');
 
 create policy "Allow public read-only access" on public.gallery_events for select using (true);
 create policy "Allow auth users all access" on public.gallery_events for all using (auth.role() = 'authenticated');
@@ -381,7 +406,14 @@ create policy "Allow auth users to delete images" on storage.objects for delete 
                 {items.map(item => (
                   <div key={item.id} className="glass-card p-6 flex justify-between items-start group hover:border-white/20">
                     <div>
-                      <h3 className="text-lg font-medium text-white">{item.title || item.name}</h3>
+                      <h3 className="text-lg font-medium text-white">
+                        {item.title || item.name}
+                        {item.status && (
+                          <span className="ml-3 px-2 py-0.5 bg-brand-cyan/20 text-brand-cyan text-xs rounded-full uppercase tracking-wider font-bold">
+                            {item.status}
+                          </span>
+                        )}
+                      </h3>
                       {activeTab === 'messages' && (
                         <p className="text-sm font-semibold text-emerald-400 mt-1">{item.subject}</p>
                       )}
@@ -443,6 +475,55 @@ create policy "Allow auth users to delete images" on storage.objects for delete 
                         <option value="left">Left</option>
                         <option value="right">Right</option>
                       </select>
+                    </div>
+                  </>
+                )}
+
+                {activeTab === 'events' && (
+                  <>
+                    <div>
+                      <label className="text-xs text-slate-400 mb-1 block">Event Title</label>
+                      <input required type="text" value={formData.title || ''} onChange={e => setFormData({...formData, title: e.target.value})} className="w-full bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-white text-sm" />
+                    </div>
+                    <div>
+                      <label className="text-xs text-slate-400 mb-1 block">Date</label>
+                      <input required type="text" value={formData.date || ''} onChange={e => setFormData({...formData, date: e.target.value})} className="w-full bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-white text-sm" />
+                    </div>
+                    <div>
+                      <label className="text-xs text-slate-400 mb-1 block">Status</label>
+                      <select value={formData.status || 'upcoming'} onChange={e => setFormData({...formData, status: e.target.value})} className="w-full bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-white text-sm">
+                        <option value="upcoming">Upcoming</option>
+                        <option value="past">Past</option>
+                        <option value="cancelled">Cancelled</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label className="text-xs text-slate-400 mb-1 block">Image URL / Poster</label>
+                      <div className="flex gap-2">
+                        <input required type="url" value={formData.image || ''} onChange={e => setFormData({...formData, image: e.target.value})} className="w-full bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-white text-sm" placeholder="https://..." />
+                        <label className="bg-brand-cyan/20 text-brand-cyan px-4 py-2 rounded-lg text-sm cursor-pointer hover:bg-brand-cyan/30 whitespace-nowrap transition-colors flex items-center justify-center">
+                          Upload File
+                          <input type="file" className="hidden" accept="image/*" onChange={async (e) => {
+                            const file = e.target.files?.[0];
+                            if (!file || !supabase) return;
+                            try {
+                              const fileExt = file.name.split('.').pop();
+                              const fileName = `${Math.random()}.${fileExt}`;
+                              const { error: uploadError } = await supabase.storage.from('images').upload(fileName, file);
+                              if (uploadError) throw uploadError;
+                              const { data } = supabase.storage.from('images').getPublicUrl(fileName);
+                              setFormData({...formData, image: data.publicUrl});
+                              setMessage({ type: 'success', text: 'Image uploaded successfully.' });
+                            } catch (err: any) {
+                              setMessage({ type: 'error', text: 'Error uploading file: ' + err.message });
+                            }
+                          }}/>
+                        </label>
+                      </div>
+                    </div>
+                    <div>
+                      <label className="text-xs text-slate-400 mb-1 block">Description</label>
+                      <textarea required value={formData.desc || ''} onChange={e => setFormData({...formData, desc: e.target.value})} className="w-full bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-white text-sm min-h-[80px]" />
                     </div>
                   </>
                 )}

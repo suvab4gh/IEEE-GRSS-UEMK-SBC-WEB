@@ -6,6 +6,7 @@ import Timeline from './pages/Timeline';
 import Team from './pages/Team';
 import Contact from './pages/Contact';
 import Admin from './pages/Admin';
+import EventsPage from './pages/Events';
 import { logos } from './lib/logos';
 
 export default function App() {
@@ -33,6 +34,7 @@ export default function App() {
           <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
             <Routes>
               <Route path="/" element={<Home />} />
+              <Route path="/events" element={<EventsPage />} />
               <Route path="/gallery" element={<Gallery />} />
               <Route path="/timeline" element={<Timeline />} />
               <Route path="/team" element={<Team />} />

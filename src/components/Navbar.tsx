@@ -12,6 +12,7 @@ function cn(...inputs: (string | undefined | null | false)[]) {
 
 const navLinks = [
   { path: '/', label: 'Home' },
+  { path: '/events', label: 'Events' },
   { path: '/gallery', label: 'Gallery' },
   { path: '/timeline', label: 'Timeline' },
   { path: '/team', label: 'Team' },
