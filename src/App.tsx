@@ -13,21 +13,23 @@ export default function App() {
   return (
     <BrowserRouter>
       <div className="min-h-screen flex flex-col relative overflow-hidden bg-brand-black">
-        {/* Global Cinematic Earth Background (Blurred) */}
+        {/* Global Cinematic Earth Background */}
         <div className="fixed inset-0 w-full h-full z-[0] pointer-events-none">
           <img 
             src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2000&auto=format&fit=crop" 
             alt="Earth from space" 
-            className="w-full h-full object-cover opacity-50 mix-blend-screen mix-blend-luminosity blur-md scale-110"
+            className="w-full h-full object-cover opacity-100 scale-110"
           />
-          <div className="absolute inset-0 bg-[#0a0f1d]/70"></div>
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#0a0f1d]/50 to-[#0a0f1d]"></div>
+          <div className="absolute inset-0 bg-[#0a0f1d]/20"></div>
+          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#0a0f1d]/40 to-[#0a0f1d]/80"></div>
         </div>
 
         {/* Ambient light effects */}
-        <div className="fixed top-0 left-1/4 w-[500px] h-[500px] bg-brand-cyan/20 rounded-full blur-[120px] z-[1] pointer-events-none mix-blend-screen" />
-        <div className="fixed bottom-0 right-1/4 w-[600px] h-[600px] bg-brand-blue/80 rounded-full blur-[150px] z-[1] pointer-events-none mix-blend-screen" />
-        <div className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-brand-green/10 rounded-full blur-[100px] z-[1] pointer-events-none mix-blend-screen" />
+        {/* Animated Glow Halo Above Header */}
+        <div className="fixed top-[-100px] left-1/2 -translate-x-1/2 w-[800px] h-[300px] bg-brand-cyan/40 rounded-[100%] blur-[100px] z-[1] pointer-events-none mix-blend-screen animate-[pulse_4s_ease-in-out_infinite]" />
+        
+        {/* Subtle Bottom Ambient glow */}
+        <div className="fixed bottom-0 right-1/4 w-[600px] h-[600px] bg-brand-cyan/10 rounded-full blur-[150px] z-[1] pointer-events-none mix-blend-screen" />
         
         <div className="relative z-[2] flex flex-col min-h-screen">
           <Navbar />

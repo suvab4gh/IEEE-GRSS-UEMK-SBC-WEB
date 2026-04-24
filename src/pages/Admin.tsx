@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { supabase } from '../lib/supabase';
 import { LogOut, Trash2, Plus, Database } from 'lucide-react';
 
-type Tab = 'timeline' | 'gallery' | 'team' | 'setup';
+type Tab = 'timeline' | 'gallery' | 'team' | 'messages' | 'setup';
 
 export default function Admin() {
   const [session, setSession] = useState<any>(null);
@@ -75,6 +75,7 @@ export default function Admin() {
     if (activeTab === 'timeline') table = 'timeline_events';
     if (activeTab === 'gallery') table = 'gallery_events';
     if (activeTab === 'team') table = 'team_members';
+    if (activeTab === 'messages') table = 'contact_messages';
     
     try {
       if (table) {
@@ -93,7 +94,7 @@ export default function Admin() {
   };
 
   useEffect(() => {
-    if (session && ['timeline', 'gallery', 'team'].includes(activeTab)) {
+    if (session && ['timeline', 'gallery', 'team', 'messages'].includes(activeTab)) {
       fetchData();
       setFormData({});
     }
@@ -105,6 +106,7 @@ export default function Admin() {
     if (activeTab === 'timeline') table = 'timeline_events';
     if (activeTab === 'gallery') table = 'gallery_events';
     if (activeTab === 'team') table = 'team_members';
+    if (activeTab === 'messages') table = 'contact_messages';
     
     const { error } = await supabase.from(table).delete().eq('id', id);
     if (error) {
@@ -123,6 +125,7 @@ export default function Admin() {
     if (activeTab === 'timeline') table = 'timeline_events';
     if (activeTab === 'gallery') table = 'gallery_events';
     if (activeTab === 'team') table = 'team_members';
+    if (activeTab === 'messages') return;
 
     await supabase.from(table).insert([formData]);
 
@@ -149,12 +152,12 @@ export default function Admin() {
     ];
 
     const defaultTeamMembers = [
-      { name: "Dr. Jane Doe", role: "Branch Counselor", category: "Faculty Coordinators", image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=200&auto=format&fit=crop" },
-      { name: "Prof. John Smith", role: "Chapter Advisor", category: "Faculty Coordinators", image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=200&auto=format&fit=crop" },
-      { name: "Alex Johnson", role: "Chairperson", category: "Core Team", image: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=200&auto=format&fit=crop" },
-      { name: "Sarah Williams", role: "Vice Chairperson", category: "Core Team", image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=200&auto=format&fit=crop" },
-      { name: "Michael Chen", role: "Secretary", category: "Core Team", image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=200&auto=format&fit=crop" },
-      { name: "Emily Davis", role: "Webmaster", category: "Core Team", image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=200&auto=format&fit=crop" }
+      { name: "Dr. Jane Doe", role: "Branch Counselor", category: "Faculty Coordinators", image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=200&auto=format&fit=crop", email: "jane.doe@example.com", linkedin: "https://linkedin.com/in/janedoe" },
+      { name: "Prof. John Smith", role: "Chapter Advisor", category: "Faculty Coordinators", image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=200&auto=format&fit=crop", email: "john.smith@example.com", linkedin: "https://linkedin.com/in/johnsmith" },
+      { name: "Alex Johnson", role: "Chairperson", category: "Core Team", image: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=200&auto=format&fit=crop", email: "alex@example.com", linkedin: "https://linkedin.com/in/alexj" },
+      { name: "Sarah Williams", role: "Vice Chairperson", category: "Core Team", image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=200&auto=format&fit=crop", email: "sarah@example.com", linkedin: "https://linkedin.com/in/sarahw" },
+      { name: "Michael Chen", role: "Secretary", category: "Core Team", image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=200&auto=format&fit=crop", email: "michael@example.com", linkedin: "https://linkedin.com/in/michaelc" },
+      { name: "Emily Davis", role: "Webmaster", category: "Core Team", image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=200&auto=format&fit=crop", email: "emily@example.com", linkedin: "https://linkedin.com/in/emilyd" }
     ];
 
     try {
@@ -240,7 +243,7 @@ export default function Admin() {
       </div>
 
       <div className="flex gap-4 mb-4 overflow-x-auto pb-2">
-        {(['timeline', 'gallery', 'team', 'setup'] as Tab[]).map((tab) => (
+        {(['timeline', 'gallery', 'team', 'messages', 'setup'] as Tab[]).map((tab) => (
           <button
             key={tab}
             onClick={() => setActiveTab(tab)}
@@ -297,6 +300,22 @@ create table public.team_members (
   role text not null,
   image text not null,
   category text not null,
+  email text,
+  linkedin text,
+  created_at timestamp with time zone default timezone('utc'::text, now()) not null
+);
+
+-- Note: Run the following in SQL Editor if table already exists:
+-- alter table public.team_members add column if not exists email text;
+-- alter table public.team_members add column if not exists linkedin text;
+
+-- Create Contact Messages table
+create table public.contact_messages (
+  id uuid default gen_random_uuid() primary key,
+  name text not null,
+  email text not null,
+  subject text not null,
+  message text not null,
   created_at timestamp with time zone default timezone('utc'::text, now()) not null
 );
 
@@ -304,6 +323,7 @@ create table public.team_members (
 alter table public.timeline_events enable row level security;
 alter table public.gallery_events enable row level security;
 alter table public.team_members enable row level security;
+alter table public.contact_messages enable row level security;
 
 -- Create policies (Allow everyone to read, but only authenticated users to insert/update/delete)
 create policy "Allow public read-only access" on public.timeline_events for select using (true);
@@ -314,6 +334,10 @@ create policy "Allow auth users all access" on public.gallery_events for all usi
 
 create policy "Allow public read-only access" on public.team_members for select using (true);
 create policy "Allow auth users all access" on public.team_members for all using (auth.role() = 'authenticated');
+
+create policy "Allow public to insert messages" on public.contact_messages for insert with check (true);
+create policy "Allow auth users to read messages" on public.contact_messages for select using (auth.role() = 'authenticated');
+create policy "Allow auth users to delete messages" on public.contact_messages for delete using (auth.role() = 'authenticated');
 
 -- Create storage bucket for images
 insert into storage.buckets (id, name, public) 
@@ -343,25 +367,29 @@ create policy "Allow auth users to delete images" on storage.objects for delete 
         </div>
       )}
 
-      {['timeline', 'gallery', 'team', 'logos'].includes(activeTab) && (
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          <div className="lg:col-span-2 space-y-4">
+      {['timeline', 'gallery', 'team', 'messages'].includes(activeTab) && (
+        <div className={`grid grid-cols-1 ${activeTab === 'messages' ? '' : 'lg:grid-cols-3'} gap-8`}>
+          <div className={activeTab === 'messages' ? 'col-span-1 space-y-4' : 'lg:col-span-2 space-y-4'}>
             <h2 className="text-xl font-display font-medium text-white mb-4 capitalize">Current {activeTab} Records</h2>
             
             {fetching ? (
               <div className="text-slate-400 p-8 glass-card text-center animate-pulse">Loading items...</div>
             ) : items.length === 0 ? (
-              <div className="text-slate-400 p-8 glass-card text-center">No items found. Create one.</div>
+              <div className="text-slate-400 p-8 glass-card text-center">No items found.</div>
             ) : (
               <div className="space-y-4">
                 {items.map(item => (
                   <div key={item.id} className="glass-card p-6 flex justify-between items-start group hover:border-white/20">
                     <div>
                       <h3 className="text-lg font-medium text-white">{item.title || item.name}</h3>
-                      <p className="text-brand-cyan text-sm mt-1">{item.date || item.role || item.category || `ID: ${item.id}`}</p>
+                      {activeTab === 'messages' && (
+                        <p className="text-sm font-semibold text-emerald-400 mt-1">{item.subject}</p>
+                      )}
+                      <p className="text-brand-cyan text-sm mt-1">{item.email || item.date || item.role || item.category || `ID: ${item.id}`}</p>
                       {item.desc && <p className="text-slate-400 text-sm mt-3 font-light leading-relaxed max-w-lg">{item.desc}</p>}
+                      {item.message && <p className="text-slate-400 text-sm mt-3 font-light leading-relaxed max-w-3xl whitespace-pre-wrap">{item.message}</p>}
                       {item.url && <p className="text-slate-400 text-xs mt-3 font-mono break-all max-w-lg">{item.url}</p>}
-                      {(item.image || item.url) && (
+                      {(item.image || item.url) && !item.message && (
                          <div className="mt-4 bg-white/10 rounded-lg p-2 inline-block">
                            <img src={item.image || item.url} alt={item.title || item.name} className="h-12 w-auto object-contain" />
                          </div>
@@ -369,15 +397,11 @@ create policy "Allow auth users to delete images" on storage.objects for delete 
                     </div>
                     <button 
                       onClick={() => {
-                        if (activeTab === 'logos') {
-                          setFormData(item);
-                        } else {
                           handleDelete(item.id);
-                        }
                       }}
-                      className={activeTab === 'logos' ? "text-brand-cyan hover:bg-brand-cyan/10 p-2 rounded-lg text-sm transition-colors whitespace-nowrap" : "text-red-400/50 hover:text-red-400 p-2 hover:bg-red-400/10 rounded-lg transition-colors"}
+                      className={"text-red-400/50 hover:text-red-400 p-2 hover:bg-red-400/10 rounded-lg transition-colors"}
                     >
-                      {activeTab === 'logos' ? 'Edit' : <Trash2 className="w-5 h-5" />}
+                      <Trash2 className="w-5 h-5" />
                     </button>
                   </div>
                 ))}
@@ -385,9 +409,10 @@ create policy "Allow auth users to delete images" on storage.objects for delete 
             )}
           </div>
 
+          {activeTab !== 'messages' && (
           <div>
             <div className="glass-card p-8 sticky top-24">
-              <h2 className="text-xl font-display font-medium text-white mb-6 capitalize">{activeTab === 'logos' && formData.id ? 'Edit Logo' : `Add New ${activeTab === 'team' ? 'Member' : activeTab === 'logos' ? 'Logo' : 'Event'}`}</h2>
+              <h2 className="text-xl font-display font-medium text-white mb-6 capitalize">{`Add New ${activeTab === 'team' ? 'Member' : 'Event'}`}</h2>
               <form onSubmit={handleCreate} className="space-y-4">
                 
                 {activeTab === 'timeline' && (
@@ -481,6 +506,14 @@ create policy "Allow auth users to delete images" on storage.objects for delete 
                       </select>
                     </div>
                     <div>
+                      <label className="text-xs text-slate-400 mb-1 block">Email (Optional)</label>
+                      <input type="email" value={formData.email || ''} onChange={e => setFormData({...formData, email: e.target.value})} className="w-full bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-white text-sm" />
+                    </div>
+                    <div>
+                      <label className="text-xs text-slate-400 mb-1 block">LinkedIn URL (Optional)</label>
+                      <input type="url" value={formData.linkedin || ''} onChange={e => setFormData({...formData, linkedin: e.target.value})} className="w-full bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-white text-sm" placeholder="https://linkedin.com/in/..." />
+                    </div>
+                    <div>
                       <label className="text-xs text-slate-400 mb-1 block">Image URL</label>
                       <div className="flex gap-2">
                         <input required type="url" value={formData.image || ''} onChange={e => setFormData({...formData, image: e.target.value})} className="w-full bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-white text-sm" placeholder="https://..." />
@@ -517,6 +550,7 @@ create policy "Allow auth users to delete images" on storage.objects for delete 
               </form>
             </div>
           </div>
+          )}
         </div>
       )}
     </div>

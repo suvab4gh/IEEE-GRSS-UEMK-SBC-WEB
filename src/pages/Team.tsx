@@ -3,51 +3,9 @@ import { motion } from 'motion/react';
 import { Linkedin, Mail } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 
-const defaultTeamCategories = [
-  {
-    title: "Faculty Coordinators",
-    members: [
-      {
-        name: "Dr. Jane Doe",
-        role: "Branch Counselor",
-        image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=200&auto=format&fit=crop"
-      },
-      {
-        name: "Prof. John Smith",
-        role: "Chapter Advisor",
-        image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=200&auto=format&fit=crop"
-      }
-    ]
-  },
-  {
-    title: "Core Team",
-    members: [
-      {
-        name: "Alex Johnson",
-        role: "Chairperson",
-        image: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=200&auto=format&fit=crop"
-      },
-      {
-        name: "Sarah Williams",
-        role: "Vice Chairperson",
-        image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=200&auto=format&fit=crop"
-      },
-      {
-        name: "Michael Chen",
-        role: "Secretary",
-        image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=200&auto=format&fit=crop"
-      },
-      {
-        name: "Emily Davis",
-        role: "Webmaster",
-        image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=200&auto=format&fit=crop"
-      }
-    ]
-  }
-];
 
 export default function Team() {
-  const [teamCategories, setTeamCategories] = useState(defaultTeamCategories);
+  const [teamCategories, setTeamCategories] = useState<any[]>([]);
 
   useEffect(() => {
     if (supabase) {
@@ -60,7 +18,9 @@ export default function Team() {
             acc[member.category].push({
               name: member.name,
               role: member.role,
-              image: member.image
+              image: member.image,
+              email: member.email,
+              linkedin: member.linkedin
             });
             return acc;
           }, {});
@@ -113,12 +73,16 @@ export default function Team() {
                       className="w-full h-full object-cover grayscale opacity-80 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-500 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-center pb-6 gap-3">
-                      <a href="#" className="w-10 h-10 rounded-full bg-white/10 hover:bg-brand-cyan hover:text-black text-white flex items-center justify-center backdrop-blur-md transition-colors">
+                      {member.linkedin && (
+                      <a href={member.linkedin} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white/10 hover:bg-brand-cyan hover:text-black text-white flex items-center justify-center backdrop-blur-md transition-colors">
                         <Linkedin className="w-4 h-4" />
                       </a>
-                      <a href="#" className="w-10 h-10 rounded-full bg-white/10 hover:bg-brand-cyan hover:text-black text-white flex items-center justify-center backdrop-blur-md transition-colors">
+                      )}
+                      {member.email && (
+                      <a href={`mailto:${member.email}`} className="w-10 h-10 rounded-full bg-white/10 hover:bg-brand-cyan hover:text-black text-white flex items-center justify-center backdrop-blur-md transition-colors">
                         <Mail className="w-4 h-4" />
                       </a>
+                      )}
                     </div>
                   </div>
                   <div className="p-5 text-center">

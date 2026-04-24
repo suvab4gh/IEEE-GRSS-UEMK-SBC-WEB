@@ -3,54 +3,10 @@ import { motion, AnimatePresence } from 'motion/react';
 import { X } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 
-const defaultEvents = [
-  {
-    id: 1,
-    title: "UEMGREEN Symposium 2024",
-    date: "Mars 15, 2024",
-    desc: "Annual symposium on green technology and remote sensing applications for sustainable development.",
-    image: "https://images.unsplash.com/photo-1541888048-97171ea7ceab?q=80&w=2070&auto=format&fit=crop"
-  },
-  {
-    id: 2,
-    title: "GIS Mapping Workshop",
-    date: "Feb 20, 2024",
-    desc: "Hands-on workshop covering fundamental concepts of Geographic Information Systems (GIS) mapping.",
-    image: "https://images.unsplash.com/photo-1524661135-423995f22d0b?q=80&w=2074&auto=format&fit=crop"
-  },
-  {
-    id: 3,
-    title: "Satellite Imagery Analysis Seminar",
-    date: "Jan 10, 2024",
-    desc: "Expert talk by prominent researchers on interpreting modern satellite multispectral data.",
-    image: "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?q=80&w=2072&auto=format&fit=crop"
-  },
-  {
-    id: 4,
-    title: "Climate Tech Hackathon",
-    date: "Nov 05, 2023",
-    desc: "A 48-hour challenge to build solutions addressing local climate change impacts using open data.",
-    image: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?q=80&w=2070&auto=format&fit=crop"
-  },
-  {
-    id: 5,
-    title: "IEEE Day Celebration",
-    date: "Oct 01, 2023",
-    desc: "Gathering to celebrate the spirit of IEEE with networking, talks, and future project planning.",
-    image: "https://images.unsplash.com/photo-1511578314322-379afb476865?q=80&w=2069&auto=format&fit=crop"
-  },
-  {
-    id: 6,
-    title: "Drone Survey Field Trip",
-    date: "Sep 15, 2023",
-    desc: "Practical field experience for gathering elevation data using autonomous aerial vehicles.",
-    image: "https://images.unsplash.com/photo-1508614589041-895b88991e3e?q=80&w=2040&auto=format&fit=crop"
-  }
-];
 
 export default function Gallery() {
   const [selectedEvent, setSelectedEvent] = useState<any | null>(null);
-  const [events, setEvents] = useState<any[]>(defaultEvents);
+  const [events, setEvents] = useState<any[]>([]);
 
   useEffect(() => {
     if (supabase) {

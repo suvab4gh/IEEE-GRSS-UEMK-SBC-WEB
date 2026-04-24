@@ -5,51 +5,9 @@ import { supabase } from '../lib/supabase';
 
 const IconMap: Record<string, any> = { Award, MapPin, Calendar };
 
-const defaultTimelineEvents = [
-  {
-    id: 1,
-    date: "Mars 2024",
-    title: "UEMGREEN Symposium 2024",
-    desc: "Our flagship event focusing on green tech. Over 500 attendees from across the region.",
-    icon: 'Award',
-    align: "left"
-  },
-  {
-    id: 2,
-    date: "February 2024",
-    title: "GIS Mapping Masterclass",
-    desc: "A rigorous 2-day hands-on workshop led by industry experts from leading spatial data firms.",
-    icon: 'MapPin',
-    align: "right"
-  },
-  {
-    id: 3,
-    date: "January 2024",
-    title: "Chapter Orientation",
-    desc: "Welcoming the new batch of enthusiasts to the IEEE GRSS UEMK family.",
-    icon: 'Calendar',
-    align: "left"
-  },
-  {
-    id: 4,
-    date: "November 2023",
-    title: "HackEarth - Climate Hackathon",
-    desc: "Students built innovative software utilizing real-time satellite APIs.",
-    icon: 'Award',
-    align: "right"
-  },
-  {
-    id: 5,
-    date: "August 2023",
-    title: "Chapter Foundation",
-    desc: "The official inauguration of the GRSS student branch chapter at UEM Kolkata.",
-    icon: 'MapPin',
-    align: "left"
-  }
-];
 
 export default function Timeline() {
-  const [timelineEvents, setTimelineEvents] = useState<any[]>(defaultTimelineEvents);
+  const [timelineEvents, setTimelineEvents] = useState<any[]>([]);
 
   useEffect(() => {
     if (supabase) {

@@ -10,20 +10,50 @@ import {
   Send,
   CheckCircle2,
 } from "lucide-react";
+import { supabase } from "../lib/supabase";
 
 export default function Contact() {
-  const [formState, setFormState] = useState<"idle" | "submitting" | "success">(
+  const [formState, setFormState] = useState<"idle" | "submitting" | "success" | "error">(
     "idle",
   );
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    subject: 'Contact Form Submission',
+    message: ''
+  });
+  const [errorMessage, setErrorMessage] = useState("");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setFormState("submitting");
-    // Simulate API call
-    setTimeout(() => {
-      setFormState("success");
-      setTimeout(() => setFormState("idle"), 3000);
-    }, 1500);
+
+    if (!supabase) {
+        setErrorMessage("Database connection not found.");
+        setFormState("error");
+        setTimeout(() => setFormState("idle"), 5000);
+        return;
+    }
+
+    try {
+        const { error } = await supabase.from('contact_messages').insert([{
+            name: formData.name,
+            email: formData.email,
+            subject: formData.subject,
+            message: formData.message
+        }]);
+
+        if (error) throw error;
+
+        setFormState("success");
+        setFormData({ name: '', email: '', subject: 'Contact Form Submission', message: '' });
+        setTimeout(() => setFormState("idle"), 3000);
+    } catch (err: any) {
+        console.error("Error submitting form:", err);
+        setErrorMessage(err.message || "Failed to submit message.");
+        setFormState("error");
+        setTimeout(() => setFormState("idle"), 5000);
+    }
   };
 
   return (
@@ -62,10 +92,10 @@ export default function Contact() {
                       Email
                     </h3>
                     <a
-                      href="mailto:contact@grssuemk.org"
+                      href="mailto:ieeegrssuemksc@gmail.com"
                       className="text-slate-400 hover:text-brand-cyan transition-colors font-light text-sm"
                     >
-                      contact@grssuemk.org
+                      ieeegrssuemksc@gmail.com
                     </a>
                   </div>
                 </div>
@@ -154,6 +184,8 @@ export default function Contact() {
                     type="text"
                     id="name"
                     required
+                    value={formData.name}
+                    onChange={(e) => setFormData({...formData, name: e.target.value})}
                     className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-brand-cyan transition-colors"
                     placeholder="John Doe"
                   />
@@ -169,6 +201,8 @@ export default function Contact() {
                     type="email"
                     id="email"
                     required
+                    value={formData.email}
+                    onChange={(e) => setFormData({...formData, email: e.target.value})}
                     className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-brand-cyan transition-colors"
                     placeholder="john@example.com"
                   />
@@ -186,6 +220,8 @@ export default function Contact() {
                   id="message"
                   required
                   rows={5}
+                  value={formData.message}
+                  onChange={(e) => setFormData({...formData, message: e.target.value})}
                   className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-brand-cyan transition-colors resize-none"
                   placeholder="How can we help?"
                 ></textarea>
@@ -210,7 +246,14 @@ export default function Contact() {
                     Sent! <CheckCircle2 className="w-4 h-4 ml-1" />
                   </>
                 )}
+                {formState === "error" && (
+                  <span>Ready to retry</span>
+                )}
               </button>
+              
+              {formState === "error" && (
+                  <p className="text-red-400 text-sm mt-4 text-center">{errorMessage}</p>
+              )}
             </form>
 
             {/* Background design element */}
