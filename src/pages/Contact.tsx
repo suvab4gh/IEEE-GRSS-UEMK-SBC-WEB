@@ -1,5 +1,4 @@
-import React, { useState } from "react";
-import { motion, AnimatePresence } from "motion/react";
+import { motion } from "motion/react";
 import {
   Mail,
   MapPin,
@@ -10,52 +9,8 @@ import {
   Send,
   CheckCircle2,
 } from "lucide-react";
-import { supabase } from "../lib/supabase";
 
 export default function Contact() {
-  const [formState, setFormState] = useState<"idle" | "submitting" | "success" | "error">(
-    "idle",
-  );
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    subject: 'Contact Form Submission',
-    message: ''
-  });
-  const [errorMessage, setErrorMessage] = useState("");
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setFormState("submitting");
-
-    if (!supabase) {
-        setErrorMessage("Database connection not found.");
-        setFormState("error");
-        setTimeout(() => setFormState("idle"), 5000);
-        return;
-    }
-
-    try {
-        const { error } = await supabase.from('contact_messages').insert([{
-            name: formData.name,
-            email: formData.email,
-            subject: formData.subject,
-            message: formData.message
-        }]);
-
-        if (error) throw error;
-
-        setFormState("success");
-        setFormData({ name: '', email: '', subject: 'Contact Form Submission', message: '' });
-        setTimeout(() => setFormState("idle"), 3000);
-    } catch (err: any) {
-        console.error("Error submitting form:", err);
-        setErrorMessage(err.message || "Failed to submit message.");
-        setFormState("error");
-        setTimeout(() => setFormState("idle"), 5000);
-    }
-  };
-
   return (
     <div className="pt-20 pb-24">
       <div className="text-center mb-16">
@@ -171,7 +126,11 @@ export default function Contact() {
               Send a Message
             </h2>
 
-            <form onSubmit={handleSubmit} className="space-y-6 relative z-10">
+            <form action="https://formsubmit.co/ieeegrssuemksc@gmail.com" method="POST" className="space-y-6 relative z-10">
+              <input type="hidden" name="_subject" value="New contact from your website!" />
+              <input type="hidden" name="_next" value={window.location.origin + "/contact?success=true"} />
+              <input type="hidden" name="_captcha" value="false" />
+              
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div className="space-y-2">
                   <label
@@ -183,9 +142,8 @@ export default function Contact() {
                   <input
                     type="text"
                     id="name"
+                    name="name"
                     required
-                    value={formData.name}
-                    onChange={(e) => setFormData({...formData, name: e.target.value})}
                     className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-brand-cyan transition-colors"
                     placeholder="John Doe"
                   />
@@ -200,9 +158,8 @@ export default function Contact() {
                   <input
                     type="email"
                     id="email"
+                    name="email"
                     required
-                    value={formData.email}
-                    onChange={(e) => setFormData({...formData, email: e.target.value})}
                     className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-brand-cyan transition-colors"
                     placeholder="john@example.com"
                   />
@@ -218,10 +175,9 @@ export default function Contact() {
                 </label>
                 <textarea
                   id="message"
+                  name="message"
                   required
                   rows={5}
-                  value={formData.message}
-                  onChange={(e) => setFormData({...formData, message: e.target.value})}
                   className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-brand-cyan transition-colors resize-none"
                   placeholder="How can we help?"
                 ></textarea>
@@ -229,30 +185,16 @@ export default function Contact() {
 
               <button
                 type="submit"
-                disabled={formState !== "idle"}
-                className="w-full sm:w-auto px-8 py-4 bg-brand-cyan text-brand-blue font-semibold rounded-xl hover:bg-brand-cyan/90 transition-colors disabled:opacity-50 flex items-center justify-center gap-2 min-w-[160px]"
+                className="w-full sm:w-auto px-8 py-4 bg-brand-cyan text-brand-blue font-semibold rounded-xl hover:bg-brand-cyan/90 transition-colors flex items-center justify-center gap-2 min-w-[160px]"
               >
-                {formState === "idle" && (
-                  <>
-                    Send Message
-                    <Send className="w-4 h-4 ml-1" />
-                  </>
-                )}
-                {formState === "submitting" && (
-                  <div className="w-5 h-5 border-2 border-brand-blue/30 border-t-brand-blue rounded-full animate-spin" />
-                )}
-                {formState === "success" && (
-                  <>
-                    Sent! <CheckCircle2 className="w-4 h-4 ml-1" />
-                  </>
-                )}
-                {formState === "error" && (
-                  <span>Ready to retry</span>
-                )}
+                Send Message
+                <Send className="w-4 h-4 ml-1" />
               </button>
               
-              {formState === "error" && (
-                  <p className="text-red-400 text-sm mt-4 text-center">{errorMessage}</p>
+              {window.location.search.includes('success=true') && (
+                  <p className="text-brand-green text-sm mt-4 text-center flex items-center justify-center gap-1">
+                      Sent! <CheckCircle2 className="w-4 h-4 ml-1" />
+                  </p>
               )}
             </form>
 

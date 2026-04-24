@@ -20,16 +20,13 @@ export default function App() {
             alt="Earth from space" 
             className="w-full h-full object-cover opacity-100 scale-110"
           />
-          <div className="absolute inset-0 bg-[#0a0f1d]/20"></div>
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#0a0f1d]/40 to-[#0a0f1d]/80"></div>
+          <div className="absolute inset-0 bg-[#0a0f1d]/10"></div>
+          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#0a0f1d]/20 to-[#0a0f1d]/60"></div>
         </div>
 
         {/* Ambient light effects */}
         {/* Animated Glow Halo Above Header */}
         <div className="fixed top-[-100px] left-1/2 -translate-x-1/2 w-[800px] h-[300px] bg-brand-cyan/40 rounded-[100%] blur-[100px] z-[1] pointer-events-none mix-blend-screen animate-[pulse_4s_ease-in-out_infinite]" />
-        
-        {/* Subtle Bottom Ambient glow */}
-        <div className="fixed bottom-0 right-1/4 w-[600px] h-[600px] bg-brand-cyan/10 rounded-full blur-[150px] z-[1] pointer-events-none mix-blend-screen" />
         
         <div className="relative z-[2] flex flex-col min-h-screen">
           <Navbar />

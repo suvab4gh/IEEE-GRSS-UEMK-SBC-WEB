@@ -25,8 +25,6 @@ export default function Home() {
           transition={{ duration: 1, type: "spring" }}
           className="w-48 h-48 md:w-64 md:h-64 mb-8 relative flex items-center justify-center group"
         >
-          {/* Subtle glow behind the logo */}
-          <div className="absolute inset-0 bg-brand-cyan/20 rounded-full blur-[50px] mix-blend-screen opacity-60 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
           
           <motion.div 
             animate={{ y: [-5, 5, -5] }}
