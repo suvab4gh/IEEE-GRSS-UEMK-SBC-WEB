@@ -254,7 +254,7 @@ export default function Admin() {
       </div>
 
       <div className="flex gap-4 mb-4 overflow-x-auto pb-2">
-        {(['timeline', 'gallery', 'team', 'messages', 'setup'] as Tab[]).map((tab) => (
+        {(['timeline', 'events', 'gallery', 'team', 'messages', 'setup'] as Tab[]).map((tab) => (
           <button
             key={tab}
             onClick={() => setActiveTab(tab)}
@@ -392,7 +392,7 @@ create policy "Allow auth users to delete images" on storage.objects for delete 
         </div>
       )}
 
-      {['timeline', 'gallery', 'team', 'messages'].includes(activeTab) && (
+      {['timeline', 'events', 'gallery', 'team', 'messages'].includes(activeTab) && (
         <div className={`grid grid-cols-1 ${activeTab === 'messages' ? '' : 'lg:grid-cols-3'} gap-8`}>
           <div className={activeTab === 'messages' ? 'col-span-1 space-y-4' : 'lg:col-span-2 space-y-4'}>
             <h2 className="text-xl font-display font-medium text-white mb-4 capitalize">Current {activeTab} Records</h2>
