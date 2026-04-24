@@ -1,9 +1,9 @@
 export const logos = {
-  ieee: '/logos/ieee.png',
-  grss: '/logos/grss.png',
-  sbc: '/logos/sbc-uemk.png',
-  iem: '/logos/iem.png',
-  uem: '/logos/uem.png',
-  ieeeKolkata: '/logos/ieee-kolkata.png',
-  ieeeAdvancing: '/logos/ieee-advancing.png',
+  ieee: '/logos/ieee.webp',
+  grss: '/logos/grss.webp',
+  sbc: '/logos/sbc-uemk.webp',
+  iem: '/logos/iem.webp',
+  uem: '/logos/uem.webp',
+  ieeeKolkata: '/logos/ieee-kolkata.webp',
+  ieeeAdvancing: '/logos/ieee-advancing.webp',
 };
