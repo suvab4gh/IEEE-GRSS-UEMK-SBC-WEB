@@ -1,9 +1,13 @@
+import ieeeLogo from '../assets/ieee.webp';
+import grssLogo from '../assets/grss.webp';
+import sbcLogo from '../assets/sbc-uemk.webp';
+import iemLogo from '../assets/iem.webp';
+import uemLogo from '../assets/uem.webp';
+
 export const logos = {
-  ieee: '/logos/ieee.webp',
-  grss: '/logos/grss.webp',
-  sbc: '/logos/sbc-uemk.webp',
-  iem: '/logos/iem.webp',
-  uem: '/logos/uem.webp',
-  ieeeKolkata: '/logos/ieee-kolkata.webp',
-  ieeeAdvancing: '/logos/ieee-advancing.webp',
+  ieee: ieeeLogo,
+  grss: grssLogo,
+  sbc: sbcLogo,
+  iem: iemLogo,
+  uem: uemLogo,
 };
