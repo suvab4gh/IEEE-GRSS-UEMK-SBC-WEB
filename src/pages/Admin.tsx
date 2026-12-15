@@ -128,13 +128,17 @@ export default function Admin() {
     if (activeTab === 'events') table = 'app_events';
     if (activeTab === 'gallery') table = 'gallery_events';
     if (activeTab === 'team') table = 'team_members';
-    if (activeTab === 'messages') return;
+    if (!table) { setLoading(false); return; }
 
-    await supabase.from(table).insert([formData]);
-
+    const { error } = await supabase.from(table).insert([formData]);
+    setLoading(false);
+    if (error) {
+      setMessage({ type: 'error', text: 'Error adding item: ' + error.message });
+      return; // keep the form filled so nothing typed is lost
+    }
+    setMessage({ type: 'success', text: 'Item added successfully.' });
     setFormData({});
     fetchData();
-    setLoading(false);
   };
 
   const handleSeedData = async () => {
@@ -142,7 +146,7 @@ export default function Admin() {
     setLoading(true);
 
     const defaultTimelineEvents = [
-      { title: "UEMGREEN Symposium 2024", date: "Mars 2024", desc: "Our flagship event focusing on green tech. Over 500 attendees from across the region.", icon: "Award", align: "left" },
+      { title: "UEMGREEN Symposium 2024", date: "March 2024", desc: "Our flagship event focusing on green tech. Over 500 attendees from across the region.", icon: "Award", align: "left" },
       { title: "GIS Mapping Masterclass", date: "February 2024", desc: "A rigorous 2-day hands-on workshop led by industry experts from leading spatial data firms.", icon: "MapPin", align: "right" },
       { title: "Chapter Orientation", date: "January 2024", desc: "Welcoming the new batch of enthusiasts to the IEEE GRSS UEMK family.", icon: "Calendar", align: "left" },
       { title: "HackEarth - Climate Hackathon", date: "November 2023", desc: "Students built innovative software utilizing real-time satellite APIs.", icon: "Award", align: "right" }
@@ -155,7 +159,7 @@ export default function Admin() {
     ];
 
     const defaultGalleryEvents = [
-      { title: "UEMGREEN Symposium 2024", date: "Mars 15, 2024", desc: "Annual symposium on green technology and remote sensing applications.", image: "https://images.unsplash.com/photo-1541888048-97171ea7ceab?q=80&w=2070&auto=format&fit=crop" },
+      { title: "UEMGREEN Symposium 2024", date: "March 15, 2024", desc: "Annual symposium on green technology and remote sensing applications.", image: "https://images.unsplash.com/photo-1541888048-97171ea7ceab?q=80&w=2070&auto=format&fit=crop" },
       { title: "GIS Mapping Workshop", date: "Feb 20, 2024", desc: "Hands-on workshop covering fundamental concepts of Geographic Information Systems (GIS) mapping.", image: "https://images.unsplash.com/photo-1524661135-423995f22d0b?q=80&w=2074&auto=format&fit=crop" },
       { title: "Satellite Imagery Analysis", date: "Jan 10, 2024", desc: "Expert talk by prominent researchers on interpreting modern satellite multispectral data.", image: "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?q=80&w=2072&auto=format&fit=crop" }
     ];

@@ -9,6 +9,13 @@ export default function Gallery() {
   const [events, setEvents] = useState<any[]>([]);
 
   useEffect(() => {
+    if (!selectedEvent) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setSelectedEvent(null);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [selectedEvent]);
+
+  useEffect(() => {
     if (supabase) {
       const fetchEvents = async () => {
         const { data } = await supabase.from('gallery_events').select('*').order('created_at', { ascending: false });
@@ -39,6 +46,10 @@ export default function Gallery() {
             transition={{ delay: index * 0.1 }}
             className="group relative rounded-2xl overflow-hidden cursor-pointer aspect-video bg-white/5"
             onClick={() => setSelectedEvent(event)}
+            onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), setSelectedEvent(event))}
+            role="button"
+            tabIndex={0}
+            aria-label={`Open ${event.title}`}
           >
             <img 
               src={event.image} 
@@ -61,6 +72,9 @@ export default function Gallery() {
             exit={{ opacity: 0 }}
             className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
             onClick={() => setSelectedEvent(null)}
+            role="dialog"
+            aria-modal="true"
+            aria-label={selectedEvent.title}
           >
             <motion.div
               initial={{ scale: 0.95, opacity: 0 }}
@@ -71,6 +85,8 @@ export default function Gallery() {
             >
               <button 
                 onClick={() => setSelectedEvent(null)}
+                aria-label="Close"
+                autoFocus
                 className="absolute top-4 right-4 z-10 w-10 h-10 bg-black/50 hover:bg-black/80 rounded-full flex items-center justify-center text-white transition-colors backdrop-blur-md"
               >
                 <X className="w-5 h-5" />

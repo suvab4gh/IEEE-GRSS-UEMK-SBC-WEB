@@ -59,7 +59,7 @@ export default function Team() {
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
               {category.members.map((member, idx) => (
                 <motion.div
-                  key={member.name}
+                  key={member.id ?? member.name}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}

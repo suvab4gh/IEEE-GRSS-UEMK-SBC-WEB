@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Home from './pages/Home';
 import Gallery from './pages/Gallery';
@@ -18,7 +18,7 @@ export default function App() {
         <div className="fixed inset-0 w-full h-full z-[0] pointer-events-none">
           <img 
             src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2000&auto=format&fit=crop" 
-            alt="Earth from space" 
+            alt="" 
             className="w-full h-full object-cover opacity-100 scale-110"
           />
           <div className="absolute inset-0 bg-[#0a0f1d]/10"></div>
@@ -92,7 +92,7 @@ export default function App() {
           <div className="max-w-7xl mx-auto px-6 border-t border-white/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-slate-500 text-sm">
             <p>© {new Date().getFullYear()} IEEE GRSS UEMK SBC. All rights reserved.</p>
             <div className="flex items-center gap-6">
-               <a href="/admin" className="hover:text-brand-cyan transition-colors">Admin Login</a>
+               <Link to="/admin" className="hover:text-brand-cyan transition-colors">Admin Login</Link>
             </div>
           </div>
         </footer>
