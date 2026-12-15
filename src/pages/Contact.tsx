@@ -1,4 +1,6 @@
 import { motion } from "motion/react";
+import type { FormEvent } from "react";
+import { supabase } from "../lib/supabase";
 import {
   Mail,
   MapPin,
@@ -9,6 +11,21 @@ import {
   Send,
   CheckCircle2,
 } from "lucide-react";
+
+// Save a copy for the Admin "Messages" tab, then let the normal email submit go on.
+async function handleSubmit(e: FormEvent<HTMLFormElement>) {
+  e.preventDefault();
+  const form = e.currentTarget;
+  const data = new FormData(form);
+  const { error } = await supabase.from("contact_messages").insert([{
+    name: String(data.get("name") ?? ""),
+    email: String(data.get("email") ?? ""),
+    subject: "Website contact form",
+    message: String(data.get("message") ?? ""),
+  }]);
+  if (error) console.error("Could not save message to Supabase:", error); // email still goes out
+  form.submit();
+}
 
 export default function Contact() {
   return (
@@ -126,7 +143,7 @@ export default function Contact() {
               Send a Message
             </h2>
 
-            <form action="https://formsubmit.co/ieeegrssuemksc@gmail.com" method="POST" className="space-y-6 relative z-10">
+            <form action="https://formsubmit.co/ieeegrssuemksc@gmail.com" method="POST" onSubmit={handleSubmit} className="space-y-6 relative z-10">
               <input type="hidden" name="_subject" value="New contact from your website!" />
               <input type="hidden" name="_next" value={window.location.origin + "/contact?success=true"} />
               <input type="hidden" name="_captcha" value="false" />
